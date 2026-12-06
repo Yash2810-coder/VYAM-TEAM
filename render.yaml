@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: novacode-bench-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: novacode-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NOVACODE_MODE
+        value: auto
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
+      - key: LLM_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: NOVACODE_DATA_DIR
+        value: /var/data
+      - key: TEST_TIMEOUT_SECONDS
+        value: "20"
+      - key: PREFER_DOCKER_SANDBOX
+        value: "false"
